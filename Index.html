@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Mystery 🎀</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink:#f2a9c5;
+  --lavender:#e9ddff;
+  --purple:#9272bd;
+  --dark:#624c70;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:
+    radial-gradient(circle at 10% 15%,#ffe0eb,transparent 30%),
+    radial-gradient(circle at 90% 85%,#e8dcff,transparent 30%),
+    linear-gradient(135deg,#fff8f4,#fff0f7,#f6efff);
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.25;
+  background-image:radial-gradient(#c99bb8 1px,transparent 1px);
+  background-size:24px 24px;
+}
+
+.float {
+  position:fixed;
+  pointer-events:none;
+  opacity:.55;
+  animation:float 6s ease-in-out infinite;
+  z-index:0;
+}
+
+.f1 {top:8%;left:5%;font-size:25px}
+.f2 {top:20%;right:7%;font-size:22px;animation-delay:1s}
+.f3 {bottom:12%;left:8%;font-size:28px;animation-delay:2s}
+.f4 {bottom:20%;right:8%;font-size:23px;animation-delay:3s}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(-8deg)}
+  50% {transform:translateY(-18px) rotate(8deg)}
+}
+
+main {
+  position:relative;
+  z-index:1;
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 14px;
+}
+
+.screen {
+  display:none;
+  width:100%;
+  max-width:490px;
+  background:rgba(255,255,255,.91);
+  border:1px solid white;
+  border-radius:28px;
+  padding:30px 23px;
+  text-align:center;
+  box-shadow:0 18px 60px rgba(130,94,135,.13);
+  backdrop-filter:blur(12px);
+  animation:appear .4s ease;
+}
+
+.screen.active {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.ribbon {
+  display:inline-block;
+  background:#ffe0eb;
+  color:#a45f80;
+  border-radius:30px;
+  padding:7px 15px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:17px;
+}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  color:#765a83;
+  line-height:1.2;
+}
+
+h1 {font-size:34px;margin:8px 0 14px}
+h2 {font-size:26px;margin:8px 0 14px}
+
+p {
+  font-size:14px;
+  line-height:1.7;
+  color:#8b7892;
+}
+
+.big-icon {
+  font-size:60px;
+  margin:8px 0 15px;
+  display:block;
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:700;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:disabled {cursor:default}
+
+.primary {
+  margin-top:18px;
+  width:100%;
+  padding:15px;
+  border-radius:16px;
+  color:white;
+  font-size:14px;
+  background:linear-gradient(110deg,#e99dbd,#a98ad7);
+  box-shadow:0 7px 18px #d9b3d5;
+  transition:.2s;
+}
+
+.primary:active {transform:scale(.97)}
+
+input {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:1.5px solid #ead9eb;
+  border-radius:14px;
+  outline:none;
+  background:#fffaff;
+  color:#765a83;
+  font-size:15px;
+  text-align:center;
+}
+
+input:focus {
+  border-color:#c59bcf;
+  box-shadow:0 0 0 3px #f5e8f7;
+}
+
+.feedback {
+  min-height:25px;
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
+  color:#c46f91;
+}
+
+.progress {
+  height:6px;
+  background:#f4e8f2;
+  border-radius:20px;
+  margin-bottom:23px;
+  overflow:hidden;
+}
+
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#efa8c5,#ad92df);
+  border-radius:20px;
+}
+
+.question {
+  background:#fff7fb;
+  border:1px solid #f4e2ed;
+  padding:15px;
+  border-radius:17px;
+  margin-top:12px;
+}
+
+.question label {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.question input {margin-top:0}
+
+.hint {
+  background:#f4edff;
+  padding:13px;
+  border-radius:12px;
+  font-size:12px;
+  line-height:1.9;
+  margin-top:14px;
+}
+
+.code-display {
+  font-size:32px;
+  letter-spacing:12px;
+  font-weight:700;
+  color:#9d79bd;
+  background:#f8f1ff;
+  border-radius:15px;
+  padding:15px;
+  margin:17px 0;
+}
+
+/* PICTURE PUZZLE */
+.picture-board {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  max-width:290px;
+  margin:20px auto;
+}
+
+.picture-tile {
+  aspect-ratio:1;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f8c9dc,#e5d5ff);
+  color:#765a83;
+  font-size:31px;
+  box-shadow:0 4px 10px #e8d6e9;
+  transition:.2s;
+}
+
+.picture-tile.selected {
+  outline:3px solid #9272bd;
+  transform:scale(.93);
+}
+
+/* KEY GAME */
+.key-board {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:22px 0;
+}
+
+.key-choice {
+  min-width:0;
+  padding:16px 5px;
+  border-radius:15px;
+  background:#f5eafa;
+  color:#765a83;
+  font-size:29px;
+  box-shadow:0 4px 10px #e8d6e9;
+}
+
+.key-choice small {
+  display:block;
+  font-size:10px;
+  margin-top:7px;
+}
+
+/* MEMORY GAME */
+.memory-board {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  max-width:320px;
+  margin:20px auto;
+}
+
+.memory-card {
+  aspect-ratio:1;
+  border-radius:13px;
+  background:linear-gradient(145deg,#f8c9dc,#e5d5ff);
+  color:#765a83;
+  font-size:26px;
+  box-shadow:0 4px 10px #e8d6e9;
+}
+
+.memory-card.matched {
+  background:#dff3e6;
+  cursor:default;
+}
+
+/* ODD EMOJI */
+.odd-board {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  max-width:290px;
+  margin:20px auto;
+}
+
+.odd-tile {
+  aspect-ratio:1;
+  border-radius:15px;
+  background:#f8eaf3;
+  font-size:29px;
+  box-shadow:0 4px 10px #e8d6e9;
+}
+
+/* BATTLE */
+.battle-buttons {
+  display:flex;
+  gap:9px;
+}
+
+.battle-choice {
+  flex:1;
+  padding:12px 5px;
+  border-radius:12px;
+  background:#f3e8f7;
+  color:#765a83;
+  font-size:13px;
+}
+
+.battle-choice.selected {
+  background:#d9c5ef;
+  outline:2px solid #a98ad7;
+}
+
+.battle-choice.locked {
+  background:#e4f0e7;
+  color:#57745d;
+}
+
+.battle-note {
+  font-size:10px;
+  color:#ad96b2;
+  margin-top:7px;
+}
+
+/* GIFT */
+.gift {
+  width:150px;
+  height:130px;
+  margin:25px auto;
+  position:relative;
+  cursor:pointer;
+  animation:bounce 1.8s infinite;
+}
+
+.gift-box {
+  position:absolute;
+  bottom:0;
+  width:150px;
+  height:95px;
+  background:#efa8c5;
+  border-radius:9px;
+  border:3px solid #e394b5;
+}
+
+.gift-box:before {
+  content:"";
+  position:absolute;
+  left:61px;
+  height:100%;
+  width:23px;
+  background:#fff0cc;
+}
+
+.gift-lid {
+  position:absolute;
+  top:24px;
+  left:-9px;
+  width:168px;
+  height:27px;
+  background:#d991b4;
+  border-radius:7px;
+  border:2px solid #cf83a7;
+  z-index:2;
+}
+
+.gift-bow {
+  position:absolute;
+  top:0;
+  left:48px;
+  font-size:47px;
+  z-index:3;
+}
+
+@keyframes bounce {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+
+.loader {
+  height:10px;
+  width:100%;
+  background:#f2e5f0;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:25px;
+}
+
+.loader div {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ed9cbe,#a78bd6);
+  border-radius:20px;
+  transition:width .3s;
+}
+
+.final-message {
+  background:#fff5fa;
+  padding:20px;
+  border-radius:18px;
+  margin-top:18px;
+  border:1px dashed #e7b5cd;
+}
+
+.tiny {
+  font-size:11px;
+  color:#ad96b2;
+}
+
+@media(max-width:380px) {
+  .screen {padding:24px 16px}
+  h1 {font-size:29px}
+  h2 {font-size:23px}
+  .memory-board {gap:6px}
+  .memory-card {font-size:22px}
+  .picture-tile {font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="float f1">🎀</div>
+<div class="float f2">✧</div>
+<div class="float f3">♡</div>
+<div class="float f4">🦢</div>
+
+<main>
+
+<!-- 1 WELCOME -->
+<section class="screen active" id="s1">
+  <div class="ribbon">A LITTLE SECRET PROJECT</div>
+  <span class="big-icon">🎀</span>
+  <h1>A Birthday Mystery</h1>
+  <p>Someone has prepared a little surprise for you.</p>
+  <p>But first, you'll have to prove that you're the right person. There are tiny challenges ahead...</p>
+  <button class="primary" onclick="go(2)">LET'S BEGIN ♡</button>
+  <p class="tiny">A tiny adventure made especially for you</p>
+</section>
+
+<!-- 2 NAME -->
+<section class="screen" id="s2">
+  <div class="progress"><div style="width:10%"></div></div>
+  <div class="ribbon">CHAPTER 01 · IDENTITY</div>
+  <span class="big-icon">💌</span>
+  <h2>Who are you?</h2>
+  <p>Enter the special person's name.</p>
+  <input id="name" placeholder="Your name..." autocomplete="off">
+  <div class="feedback" id="nameMsg"></div>
+  <button class="primary" onclick="checkName()">VERIFY IDENTITY</button>
+</section>
+
+<!-- 3 AGE -->
+<section class="screen" id="s3">
+  <div class="progress"><div style="width:18%"></div></div>
+  <div class="ribbon">CHAPTER 02 · AGE CHECK</div>
+  <span class="big-icon">🧁</span>
+  <h2>One more thing...</h2>
+  <p>How old is the birthday person turning?</p>
+  <input id="age" type="number" placeholder="Enter age...">
+  <div class="feedback" id="ageMsg"></div>
+  <button class="primary" onclick="checkAge()">SUBMIT ANSWER</button>
+</section>
+
+<!-- 4 PERSONAL QUESTIONS -->
+<section class="screen" id="s4">
+  <div class="progress"><div style="width:27%"></div></div>
+  <div class="ribbon">CHAPTER 03 · PERSONALITY TEST</div>
+  <span class="big-icon">🌷</span>
+  <h2>How well do you know yourself?</h2>
+  <p>Answer these three little questions.</p>
+
+  <div class="question">
+    <label>✈️ Dream destination?</label>
+    <input id="q1" placeholder="Where would you go?">
+  </div>
+
+  <div class="question">
+    <label>🐾 Favourite animal?</label>
+    <input id="q2" placeholder="Your favourite animal...">
+  </div>
+
+  <div class="question">
+    <label>🥟 Favourite food?</label>
+    <input id="q3" placeholder="Something delicious...">
+  </div>
+
+  <div class="feedback" id="quizMsg"></div>
+  <button class="primary" onclick="checkQuiz()">CHECK MY ANSWERS</button>
+</section>
+
+<!-- 5 PERSONALITY BATTLE -->
+<section class="screen" id="s5">
+  <div class="progress"><div style="width:36%"></div></div>
+  <div class="ribbon">BONUS CHAPTER · THE BATTLE</div>
+  <span class="big-icon">⚔️</span>
+  <h2>Who is more...?</h2>
+  <p>ME = Birthday person. YOU = Website creator. Choose wisely! 😂</p>
+
+  <div id="battleQuestions"></div>
+
+  <button class="primary" onclick="finishBattle()">SUBMIT MY VERDICT ♡</button>
+  <div class="feedback" id="battleMsg"></div>
+</section>
+
+<!-- 6 SECRET CODE -->
+<section class="screen" id="s6">
+  <div class="progress"><div style="width:45%"></div></div>
+  <div class="ribbon">CHAPTER 04 · SECRET LOCK</div>
+  <span class="big-icon">🔐</span>
+  <h2>Crack the secret code</h2>
+  <p>The lock needs three digits.</p>
+  <div class="hint">Hint: The famous mathematical constant π begins with these digits.</div>
+  <div class="code-display">? ? ?</div>
+  <input id="code" type="number" placeholder="Enter 3-digit code">
+  <div class="feedback" id="codeMsg"></div>
+  <button class="primary" onclick="checkCode()">UNLOCK 🔑</button>
+</section>
+
+<!-- 7 PICTURE PUZZLE -->
+<section class="screen" id="s7">
+  <div class="progress"><div style="width:54%"></div></div>
+  <div class="ribbon">CHAPTER 05 · PICTURE PUZZLE</div>
+  <span class="big-icon">🧩</span>
+  <h2>Rebuild the cute picture!</h2>
+  <p>Tap any two tiles to swap them. Match the target picture below.</p>
+
+  <div style="background:#fff3fa;padding:12px;border-radius:15px;margin:15px auto;max-width:260px">
+    <p style="margin:0 0 8px;font-weight:bold">TARGET PICTURE</p>
+    <div id="targetPicture" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:27px">
+      <span>🎀</span><span>🧁</span><span>🌷</span>
+      <span>🐻</span><span>💗</span><span>🦋</span>
+      <span>⭐</span><span>🍓</span><span>🎂</span>
+    </div>
+  </div>
+
+  <div class="picture-board" id="pictureBoard"></div>
+  <p class="tiny">Swaps: <span id="pictureMoves">0</span></p>
+  <div class="feedback" id="pictureMsg"></div>
+  <button class="primary" onclick="startPicturePuzzle()">SHUFFLE AGAIN</button>
+</section>
+
+<!-- 8 MYSTERY KEY -->
+<section class="screen" id="s8">
+  <div class="progress"><div style="width:63%"></div></div>
+  <div class="ribbon">CHAPTER 06 · THE MYSTERY KEY</div>
+  <span class="big-icon">🗝️</span>
+  <h2>Which key opens the door?</h2>
+  <p>Three keys are waiting. Read the clues carefully!</p>
+
+  <div class="hint">
+    🔍 CLUE 1: The correct key is NOT gold.<br>
+    🔍 CLUE 2: It is NOT the key on the left.
+  </div>
+
+  <div class="key-board" id="keyBoard">
+    <button class="key-choice" onclick="chooseKey(0)">🔑<small>GOLD</small></button>
+    <button class="key-choice" onclick="chooseKey(1)">🗝️<small>SILVER</small></button>
+    <button class="key-choice" onclick="chooseKey(2)">🔐<small>PINK</small></button>
+  </div>
+
+  <div class="feedback" id="keyMsg"></div>
+</section>
+
+<!-- 9 MEMORY GAME -->
+<section class="screen" id="s9">
+  <div class="progress"><div style="width:72%"></div></div>
+  <div class="ribbon">CHAPTER 07 · MEMORY GAME</div>
+  <span class="big-icon">🃏</span>
+  <h2>Find all matching pairs!</h2>
+  <p>There are 8 pairs. Tap two cards to find their matching symbols.</p>
+  <div id="memoryBoard" class="memory-board"></div>
+  <p class="tiny">Moves: <span id="memoryMoves">0</span></p>
+  <div class="feedback" id="memoryMsg"></div>
+</section>
+
+<!-- 10 ODD EMOJI -->
+<section class="screen" id="s10">
+  <div class="progress"><div style="width:81%"></div></div>
+  <div class="ribbon">CHAPTER 08 · FIND THE ODD ONE</div>
+  <span class="big-icon">🔍</span>
+  <h2>Spot the different one!</h2>
+  <p>One emoji is different. Can you find it?</p>
+  <div id="oddBoard" class="odd-board"></div>
+  <div class="feedback" id="oddMsg"></div>
+</section>
+
+<!-- 11 NUMBER CHALLENGE -->
+<section class="screen" id="s11">
+  <div class="progress"><div style="width:90%"></div></div>
+  <div class="ribbon">CHAPTER 09 · NUMBER CHALLENGE</div>
+  <span class="big-icon">🔢</span>
+  <h2>Complete the sequence</h2>
+  <p style="font-size:24px;font-weight:700;color:#a47dbd">2, 4, 6, 8, ?</p>
+  <p>What number comes next?</p>
+  <input id="sequenceAnswer" type="number" placeholder="Your answer...">
+  <div class="feedback" id="sequenceMsg"></div>
+  <button class="primary" onclick="checkSequence()">SUBMIT ANSWER</button>
+</section>
+
+<!-- 12 LOADING -->
+<section class="screen" id="s12">
+  <div class="ribbon">FINAL CHAPTER · PREPARING SURPRISE</div>
+  <span class="big-icon">💗</span>
+  <h2>Preparing your birthday gift...</h2>
+  <p id="loadingText">Collecting sparkles and wrapping happiness...</p>
+  <div class="loader"><div id="loadBar"></div></div>
+  <h2 id="loadPercent">0%</h2>
+</section>
+
+<!-- 13 GIFT -->
+<section class="screen" id="s13">
+  <div class="ribbon">YOUR SURPRISE IS READY</div>
+  <span class="big-icon">✨</span>
+  <h2>One last thing!</h2>
+  <p>Your special gift is waiting inside this box.</p>
+
+  <div class="gift" onclick="openGift()">
+    <div class="gift-bow">🎀</div>
+    <div class="gift-lid"></div>
+    <div class="gift-box"></div>
+  </div>
+
+  <p>Tap the gift box to open it!</p>
+  <button class="primary" onclick="openGift()">OPEN MY GIFT 🎁</button>
+</section>
+
+<!-- 14 PRANK -->
+<section class="screen" id="s14">
+  <div class="ribbon">CONGRATULATIONS?</div>
+  <span class="big-icon">😭</span>
+  <h1>YOU JUST WASTED YOUR PRECIOUS TIME</h1>
+  <p>All those questions, puzzles, and secret codes...</p>
+  <p>And you really thought there was a gift waiting for you?</p>
+  <p>Well... there is something better.</p>
+  <button class="primary" onclick="go(15)">WAIT, WHAT? ♡</button>
+</section>
+
+<!-- 15 BIRTHDAY WISH -->
+<section class="screen" id="s15">
+  <div class="ribbon">HAPPY BIRTHDAY ♡</div>
+  <span class="big-icon">🎂</span>
+  <h1>Happy 14th Birthday!</h1>
+  <p>Wishing you a day filled with laughter, happiness, beautiful memories, and all the little things that make life special.</p>
+
+  <div class="final-message">
+    <h2>Keep shining! ✨</h2>
+    <p>May this new chapter bring you exciting adventures, wonderful opportunities, and countless reasons to smile.</p>
+    <p>Never stop being yourself. You deserve a lovely year ahead! 💗</p>
+  </div>
+
+  <p style="margin-top:22px">Made especially for you 🎀</p>
+  <p class="tiny">End of the mystery. Beginning of another year.</p>
+  <button class="primary" onclick="location.reload()">REPLAY THE ADVENTURE ↻</button>
+</section>
+
+</main>
+
+<script>
+
+/* NAVIGATION */
+
+function go(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showMessage(id,msg) {
+  document.getElementById(id).textContent = msg;
+}
+
+/* NAME VERIFICATION */
+
+let lastWrong = -1;
+
+const wrongMessages = [
+  "Who are you? You're not on the guest list. 🤨",
+  "Nice try! The birthday detective isn't convinced. 🕵️",
+  "Wrong identity! Should I call security? 🚨",
+  "Even Google couldn't verify that name. 😭",
+  "STOP GUESSING! This is a private birthday party! 💀",
+  "One more wrong answer and this computer needs therapy. 😂",
+  "Are you sure you belong here? 👀",
+  "The guest list says NO. Try again! 🎀",
+  "I admire your confidence, but that's not it. 😭",
+  "Access denied. The mystery continues... 🔒"
+];
+
+function checkName() {
+  const v = document.getElementById('name').value.trim().toLowerCase();
+
+  if(v === 'vikethonuo') {
+    showMessage('nameMsg','Identity confirmed! Welcome ✨');
+    setTimeout(() => go(3),700);
+  } else {
+    let i;
+
+    do {
+      i = Math.floor(Math.random()*wrongMessages.length);
+    } while(i === lastWrong);
+
+    lastWrong = i;
+    showMessage('nameMsg',wrongMessages[i]);
+  }
+}
+
+/* AGE */
+
+function checkAge() {
+  const v = document.getElementById('age').value.trim();
+
+  if(v === '14') {
+    showMessage('ageMsg','Correct! Someone is growing up! 🧁');
+    setTimeout(() => go(4),700);
+  } else {
+    showMessage('ageMsg','Incorrect! Think carefully... 🤭');
+  }
+}
+
+/* FAVOURITE QUESTIONS */
+
+function checkQuiz() {
+  const a = document.getElementById('q1').value.trim().toLowerCase();
+  const b = document.getElementById('q2').value.trim().toLowerCase();
+  const c = document.getElementById('q3').value.trim().toLowerCase();
+
+  const okA = ['usa','united states','united states of america','america'].includes(a);
+  const okB = ['dog','dogs'].includes(b);
+  const okC = ['momo','momos'].includes(c);
+
+  if(okA && okB && okC) {
+    showMessage('quizMsg','Perfect score! You know the answers! 💗');
+
+    setTimeout(() => {
+      go(5);
+      startBattle();
+    },900);
+  } else {
+    showMessage('quizMsg','Not quite! Check your answers and try again. 🌷');
+  }
+}
+
+/* PERSONALITY BATTLE */
+
+const battles = [
+  {q:'🧠 Who is more intelligent?',answer:'YOU'},
+  {q:'😎 Who is more nonchalant?',answer:'YOU'},
+  {q:'🤡 Who is dumber?',answer:'ME'},
+  {q:'😂 Who laughs at random things?'},
+  {q:'👑 Who has more attitude?'},
+  {q:'💤 Who is lazier?'},
+  {q:'🎭 Who is more dramatic?'},
+  {q:'🕵️ Who hides secrets better?'},
+  {q:'📱 Who spends more time on their phone?'},
+  {q:'💀 Who starts random arguments?'}
+];
+
+function startBattle() {
+  const area = document.getElementById('battleQuestions');
+  area.innerHTML = '';
+
+  battles.forEach((item,index) => {
+    const box = document.createElement('div');
+    box.className = 'question';
+
+    const label = document.createElement('label');
+    label.textContent = item.q;
+    box.appendChild(label);
+
+    const choices = document.createElement('div');
+    choices.className = 'battle-buttons';
+
+    ['ME','YOU'].forEach(choice => {
+      const button = document.createElement('button');
+      button.className = 'battle-choice';
+      button.textContent = choice;
+
+      if(item.answer) {
+        button.disabled = true;
+
+        if(choice === item.answer) {
+          button.classList.add('locked','selected');
+        }
+      } else {
+        button.onclick = () => {
+          box.dataset.answer = choice;
+
+          choices.querySelectorAll('button').forEach(b => {
+            b.classList.remove('selected');
+          });
+
+          button.classList.add('selected');
+        };
+      }
+
+      choices.appendChild(button);
+    });
+
+    box.appendChild(choices);
+
+    if(item.answer) {
+      const no
