@@ -820,4 +820,326 @@ function startBattle() {
     box.appendChild(choices);
 
     if(item.answer) {
-      const no
+      const note = document.createElement('div');
+      note.className = 'battle-note';
+      note.textContent = 'Verdict already decided. No appeals allowed. 😂';
+      box.appendChild(note);
+    }
+
+    area.appendChild(box);
+  });
+}
+
+function finishBattle() {
+  const boxes = document.querySelectorAll('#battleQuestions .question');
+  let unanswered = 0;
+
+  boxes.forEach((box,index) => {
+    if(!battles[index].answer && !box.dataset.answer) {
+      unanswered++;
+    }
+  });
+
+  if(unanswered > 0) {
+    showMessage('battleMsg','Answer the remaining questions first! 😂');
+    return;
+  }
+
+  showMessage('battleMsg','Verdict accepted! The intelligence committee has spoken. 👑');
+  setTimeout(() => go(6),1800);
+}
+
+/* SECRET CODE */
+
+function checkCode() {
+  const v = document.getElementById('code').value.trim();
+
+  if(v === '314') {
+    showMessage('codeMsg','The lock is open! 🔓');
+
+    setTimeout(() => {
+      go(7);
+      startPicturePuzzle();
+    },800);
+  } else {
+    showMessage('codeMsg','Wrong code! Remember the hint about π. 💭');
+  }
+}
+
+/* PICTURE PUZZLE */
+
+const pictureTarget = [
+  '🎀','🧁','🌷',
+  '🐻','💗','🦋',
+  '⭐','🍓','🎂'
+];
+
+let pictureTiles = [];
+let pictureFirst = null;
+let pictureSwaps = 0;
+
+function startPicturePuzzle() {
+  pictureTiles = [...pictureTarget];
+  pictureFirst = null;
+  pictureSwaps = 0;
+
+  for(let i=pictureTiles.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+
+    [pictureTiles[i],pictureTiles[j]] =
+    [pictureTiles[j],pictureTiles[i]];
+  }
+
+  if(pictureTiles.every((v,i) => v === pictureTarget[i])) {
+    startPicturePuzzle();
+    return;
+  }
+
+  showMessage('pictureMsg','');
+  renderPicturePuzzle();
+}
+
+function renderPicturePuzzle() {
+  const board = document.getElementById('pictureBoard');
+  board.innerHTML = '';
+
+  pictureTiles.forEach((emoji,index) => {
+    const tile = document.createElement('button');
+    tile.className = 'picture-tile';
+    tile.textContent = emoji;
+
+    if(pictureFirst === index) {
+      tile.classList.add('selected');
+    }
+
+    tile.onclick = () => selectPictureTile(index);
+    board.appendChild(tile);
+  });
+
+  document.getElementById('pictureMoves').textContent = pictureSwaps;
+}
+
+function selectPictureTile(index) {
+  if(pictureFirst === null) {
+    pictureFirst = index;
+    renderPicturePuzzle();
+    return;
+  }
+
+  if(pictureFirst === index) {
+    pictureFirst = null;
+    renderPicturePuzzle();
+    return;
+  }
+
+  [pictureTiles[pictureFirst],pictureTiles[index]] =
+  [pictureTiles[index],pictureTiles[pictureFirst]];
+
+  pictureFirst = null;
+  pictureSwaps++;
+
+  renderPicturePuzzle();
+
+  if(pictureTiles.every((v,i) => v === pictureTarget[i])) {
+    showMessage('pictureMsg','Picture restored! You are amazing! 🎉');
+
+    setTimeout(() => {
+      go(8);
+      showMessage('keyMsg','');
+    },1200);
+  }
+}
+
+/* MYSTERY KEY */
+
+function chooseKey(index) {
+  const buttons = document.querySelectorAll('#keyBoard button');
+
+  if(index === 2) {
+    showMessage('keyMsg','CORRECT! The pink key opens the door! 🔓');
+
+    buttons.forEach(b => b.disabled = true);
+
+    buttons[index].style.background = '#dff3e6';
+
+    setTimeout(() => {
+      go(9);
+      startMemoryGame();
+    },1200);
+
+  } else {
+    const messages = [
+      'Wrong key! Read clue number 2 again. 😂',
+      'Nope! That key does not fit. Try another! 🔒'
+    ];
+
+    showMessage('keyMsg',messages[index]);
+  }
+}
+
+/* MEMORY GAME: 8 PAIRS */
+
+let firstCard = null;
+let locked = false;
+let matchedPairs = 0;
+let memoryMoveCount = 0;
+
+function startMemoryGame() {
+  const cards = [
+    '🎀','🎀','🐶','🐶','🍓','🍓','🦋','🦋',
+    '🌷','🌷','🍰','🍰','⭐','⭐','💗','💗'
+  ];
+
+  for(let i=cards.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [cards[i],cards[j]] = [cards[j],cards[i]];
+  }
+
+  firstCard = null;
+  locked = false;
+  matchedPairs = 0;
+  memoryMoveCount = 0;
+
+  document.getElementById('memoryMoves').textContent = '0';
+  showMessage('memoryMsg','');
+
+  const board = document.getElementById('memoryBoard');
+  board.innerHTML = '';
+
+  cards.forEach(emoji => {
+    const card = document.createElement('button');
+    card.className = 'memory-card';
+    card.textContent = '?';
+    card.onclick = () => flipCard(card,emoji);
+    board.appendChild(card);
+  });
+}
+
+function flipCard(card,emoji) {
+  if(locked || card.classList.contains('matched') ||
+     card.textContent !== '?') return;
+
+  card.textContent = emoji;
+
+  if(!firstCard) {
+    firstCard = {card:card,emoji:emoji};
+    return;
+  }
+
+  memoryMoveCount++;
+  document.getElementById('memoryMoves').textContent = memoryMoveCount;
+
+  if(firstCard.emoji === emoji) {
+    card.classList.add('matched');
+    firstCard.card.classList.add('matched');
+    matchedPairs++;
+    firstCard = null;
+
+    if(matchedPairs === 8) {
+      showMessage('memoryMsg','All 8 pairs found! Excellent memory! 💗');
+      setTimeout(() => startOddGame(),1200);
+    }
+
+  } else {
+    locked = true;
+    const previous = firstCard.card;
+    firstCard = null;
+
+    setTimeout(() => {
+      card.textContent = '?';
+      previous.textContent = '?';
+      locked = false;
+    },850);
+  }
+}
+
+/* FIND THE ODD EMOJI */
+
+function startOddGame() {
+  go(10);
+
+  const board = document.getElementById('oddBoard');
+  board.innerHTML = '';
+  showMessage('oddMsg','');
+
+  const oddIndex = Math.floor(Math.random()*9);
+
+  for(let i=0;i<9;i++) {
+    const button = document.createElement('button');
+    button.className = 'odd-tile';
+    button.textContent = i === oddIndex ? '🐱' : '🐶';
+
+    button.onclick = () => {
+      if(i === oddIndex) {
+        showMessage('oddMsg','Correct! Your eyes are sharp! 👀');
+
+        setTimeout(() => go(11),900);
+      } else {
+        showMessage('oddMsg','Nope! Look carefully again. 😂');
+      }
+    };
+
+    board.appendChild(button);
+  }
+}
+
+/* NUMBER SEQUENCE */
+
+function checkSequence() {
+  const answer = document.getElementById('sequenceAnswer').value.trim();
+
+  if(answer === '10') {
+    showMessage('sequenceMsg','Correct! You solved it! 🎉');
+    setTimeout(() => startLoading(),900);
+  } else {
+    showMessage('sequenceMsg','Not quite! Add 2 each time. Try again! 💭');
+  }
+}
+
+/* LOADING ANIMATION */
+
+function startLoading() {
+  go(12);
+
+  let progress = 0;
+
+  const messages = [
+    'Collecting sparkles and wrapping happiness...',
+    'Finding the perfect birthday vibes...',
+    'Adding extra glitter...',
+    'Almost ready...',
+    'Surprise successfully prepared!'
+  ];
+
+  const bar = document.getElementById('loadBar');
+  const percent = document.getElementById('loadPercent');
+  const text = document.getElementById('loadingText');
+
+  const timer = setInterval(() => {
+    progress += 5;
+
+    if(progress > 100) progress = 100;
+
+    bar.style.width = progress+'%';
+    percent.textContent = progress+'%';
+
+    const i = Math.min(4,Math.floor(progress/25));
+    text.textContent = messages[i];
+
+    if(progress >= 100) {
+      clearInterval(timer);
+      setTimeout(() => go(13),800);
+    }
+  },140);
+}
+
+/* GIFT REVEAL */
+
+function openGift() {
+  go(14);
+}
+
+</script>
+
+</body>
+</html>
