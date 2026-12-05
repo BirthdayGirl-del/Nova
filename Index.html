@@ -7,16 +7,19 @@
 <title>A Birthday Mystery 🎀</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
   --pink:#f2a9c5;
   --lavender:#e9ddff;
   --purple:#9272bd;
   --dark:#624c70;
+  --cream:#fffaf5;
 }
 
-* {box-sizing:border-box}
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -24,34 +27,24 @@ body {
   font-family:'DM Sans',sans-serif;
   color:var(--dark);
   background:
-    radial-gradient(circle at 10% 15%,#ffe0eb,transparent 30%),
-    radial-gradient(circle at 90% 85%,#e8dcff,transparent 30%),
+    radial-gradient(circle at 10% 15%,#ffe0eb,transparent 35%),
+    radial-gradient(circle at 90% 85%,#e8dcff,transparent 35%),
     linear-gradient(135deg,#fff8f4,#fff0f7,#f6efff);
   overflow-x:hidden;
-}
-
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.25;
-  background-image:radial-gradient(#c99bb8 1px,transparent 1px);
-  background-size:24px 24px;
 }
 
 .float {
   position:fixed;
   pointer-events:none;
-  opacity:.55;
+  opacity:.6;
   animation:float 6s ease-in-out infinite;
   z-index:0;
 }
 
 .f1 {top:8%;left:5%;font-size:25px}
 .f2 {top:20%;right:7%;font-size:22px;animation-delay:1s}
-.f3 {bottom:12%;left:8%;font-size:28px;animation-delay:2s}
-.f4 {bottom:20%;right:8%;font-size:23px;animation-delay:3s}
+.f3 {bottom:12%;left:8%;font-size:27px;animation-delay:2s}
+.f4 {bottom:22%;right:6%;font-size:24px;animation-delay:3s}
 
 @keyframes float {
   0%,100% {transform:translateY(0) rotate(-8deg)}
@@ -61,7 +54,6 @@ body:before {
 main {
   position:relative;
   z-index:1;
-  width:100%;
   min-height:100vh;
   display:flex;
   align-items:center;
@@ -73,367 +65,272 @@ main {
   display:none;
   width:100%;
   max-width:490px;
-  background:rgba(255,255,255,.91);
+  background:rgba(255,255,255,.88);
   border:1px solid white;
   border-radius:28px;
   padding:30px 23px;
   text-align:center;
-  box-shadow:0 18px 60px rgba(130,94,135,.13);
-  backdrop-filter:blur(12px);
-  animation:appear .4s ease;
+  box-shadow:0 15px 50px rgba(125,83,125,.13);
+  animation:appear .5s ease;
 }
 
 .screen.active {display:block}
 
 @keyframes appear {
-  from {opacity:0;transform:translateY(15px)}
+  from {opacity:0;transform:translateY(16px)}
   to {opacity:1;transform:translateY(0)}
-}
-
-.ribbon {
-  display:inline-block;
-  background:#ffe0eb;
-  color:#a45f80;
-  border-radius:30px;
-  padding:7px 15px;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:2px;
-  margin-bottom:17px;
 }
 
 h1,h2 {
   font-family:'Playfair Display',serif;
-  color:#765a83;
-  line-height:1.2;
+  color:#9b6689;
 }
 
-h1 {font-size:34px;margin:8px 0 14px}
-h2 {font-size:26px;margin:8px 0 14px}
+h1 {font-size:32px;margin:12px 0}
+h2 {font-size:26px;margin:12px 0}
 
 p {
-  font-size:14px;
   line-height:1.7;
-  color:#8b7892;
-}
-
-.big-icon {
-  font-size:60px;
-  margin:8px 0 15px;
-  display:block;
-}
-
-button {
-  border:0;
-  cursor:pointer;
-  font-family:inherit;
-  font-weight:700;
-  -webkit-tap-highlight-color:transparent;
-}
-
-button:disabled {cursor:default}
-
-.primary {
-  margin-top:18px;
-  width:100%;
-  padding:15px;
-  border-radius:16px;
-  color:white;
   font-size:14px;
-  background:linear-gradient(110deg,#e99dbd,#a98ad7);
-  box-shadow:0 7px 18px #d9b3d5;
-  transition:.2s;
 }
 
-.primary:active {transform:scale(.97)}
+.small {
+  color:#a28ca2;
+  font-size:12px;
+}
+
+.emoji {
+  font-size:55px;
+  margin:10px;
+}
 
 input {
   width:100%;
-  padding:14px;
-  margin-top:12px;
-  border:1.5px solid #ead9eb;
-  border-radius:14px;
+  padding:15px;
+  border:2px solid #f2d5e4;
+  border-radius:15px;
   outline:none;
-  background:#fffaff;
-  color:#765a83;
   font-size:15px;
+  background:#fffafd;
+  color:#765b76;
+  margin:12px 0;
   text-align:center;
 }
 
-input:focus {
-  border-color:#c59bcf;
-  box-shadow:0 0 0 3px #f5e8f7;
+input:focus {border-color:#d99abd}
+
+button {
+  border:0;
+  border-radius:14px;
+  padding:13px 20px;
+  margin:6px;
+  background:linear-gradient(135deg,#efb5d0,#d9c1f6);
+  color:#674d70;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 5px 12px rgba(185,130,170,.13);
+}
+
+button:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.03);
+}
+
+button:active {transform:scale(.97)}
+
+button.secondary {
+  background:#fff0f6;
+  border:1px solid #f2d3e3;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
 }
 
 .feedback {
   min-height:25px;
-  font-size:13px;
+  color:#c16c9b;
   font-weight:700;
-  margin-top:12px;
-  color:#c46f91;
+  font-size:13px;
+  margin:12px 0;
 }
 
 .progress {
-  height:6px;
-  background:#f4e8f2;
+  width:100%;
+  height:7px;
+  background:#f6e6ef;
   border-radius:20px;
-  margin-bottom:23px;
+  margin-bottom:20px;
   overflow:hidden;
 }
 
 .progress div {
   height:100%;
-  background:linear-gradient(90deg,#efa8c5,#ad92df);
+  width:0;
+  background:linear-gradient(90deg,#f0a9c8,#c7a9ef);
+  transition:.3s;
+}
+
+.options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:15px;
+}
+
+.options button {
+  margin:0;
+  min-height:49px;
+}
+
+.tag {
+  display:inline-block;
+  background:#fff0f7;
+  color:#ad7195;
   border-radius:20px;
-}
-
-.question {
-  background:#fff7fb;
-  border:1px solid #f4e2ed;
-  padding:15px;
-  border-radius:17px;
-  margin-top:12px;
-}
-
-.question label {
-  display:block;
+  padding:7px 13px;
+  font-size:11px;
   font-weight:700;
-  font-size:13px;
-  margin-bottom:10px;
 }
 
-.question input {margin-top:0}
-
-.hint {
-  background:#f4edff;
-  padding:13px;
-  border-radius:12px;
-  font-size:12px;
-  line-height:1.9;
-  margin-top:14px;
+.divider {
+  height:1px;
+  background:#f4e3ed;
+  margin:20px 0;
 }
 
-.code-display {
-  font-size:32px;
-  letter-spacing:12px;
-  font-weight:700;
-  color:#9d79bd;
-  background:#f8f1ff;
-  border-radius:15px;
-  padding:15px;
-  margin:17px 0;
-}
-
-/* PICTURE PUZZLE */
-.picture-board {
+.game-board {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:7px;
-  max-width:290px;
-  margin:20px auto;
+  max-width:300px;
+  margin:18px auto;
 }
 
-.picture-tile {
+.tile {
   aspect-ratio:1;
+  font-size:36px;
+  border:2px solid #f5d7e7;
   border-radius:14px;
-  background:linear-gradient(145deg,#f8c9dc,#e5d5ff);
-  color:#765a83;
-  font-size:31px;
-  box-shadow:0 4px 10px #e8d6e9;
-  transition:.2s;
+  background:#fff4f9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
 }
 
-.picture-tile.selected {
-  outline:3px solid #9272bd;
-  transform:scale(.93);
+.tile.selected {
+  background:#f8d7e9;
+  border:3px solid #d68db2;
+  transform:scale(.95);
 }
 
-/* KEY GAME */
-.key-board {
+.key-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin:22px 0;
+  gap:8px;
+  margin:20px 0;
 }
 
-.key-choice {
-  min-width:0;
-  padding:16px 5px;
-  border-radius:15px;
-  background:#f5eafa;
-  color:#765a83;
-  font-size:29px;
-  box-shadow:0 4px 10px #e8d6e9;
+.key {
+  font-size:37px;
+  padding:15px 5px;
+  background:#fff3f8;
+  border:2px solid #f5d8e7;
+  border-radius:17px;
 }
 
-.key-choice small {
-  display:block;
-  font-size:10px;
-  margin-top:7px;
-}
-
-/* MEMORY GAME */
-.memory-board {
+.memory-grid {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:8px;
-  max-width:320px;
-  margin:20px auto;
+  margin:18px 0;
 }
 
 .memory-card {
-  aspect-ratio:1;
-  border-radius:13px;
-  background:linear-gradient(145deg,#f8c9dc,#e5d5ff);
-  color:#765a83;
+  height:66px;
+  border-radius:12px;
   font-size:26px;
-  box-shadow:0 4px 10px #e8d6e9;
+  background:#f4e7ff;
+  border:2px solid #e7d4f6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+}
+
+.memory-card.open,
+.memory-card.matched {
+  background:#fff0f6;
+  border-color:#eabbd2;
 }
 
 .memory-card.matched {
-  background:#dff3e6;
+  opacity:.65;
   cursor:default;
 }
 
-/* ODD EMOJI */
-.odd-board {
+.odd-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:9px;
-  max-width:290px;
-  margin:20px auto;
+  margin:20px 0;
 }
 
-.odd-tile {
-  aspect-ratio:1;
-  border-radius:15px;
-  background:#f8eaf3;
-  font-size:29px;
-  box-shadow:0 4px 10px #e8d6e9;
+.odd-grid button {
+  font-size:32px;
+  padding:15px 5px;
+  background:#fff3f8;
 }
 
-/* BATTLE */
-.battle-buttons {
-  display:flex;
-  gap:9px;
-}
-
-.battle-choice {
-  flex:1;
-  padding:12px 5px;
-  border-radius:12px;
-  background:#f3e8f7;
-  color:#765a83;
-  font-size:13px;
-}
-
-.battle-choice.selected {
-  background:#d9c5ef;
-  outline:2px solid #a98ad7;
-}
-
-.battle-choice.locked {
-  background:#e4f0e7;
-  color:#57745d;
-}
-
-.battle-note {
-  font-size:10px;
-  color:#ad96b2;
-  margin-top:7px;
-}
-
-/* GIFT */
-.gift {
-  width:150px;
-  height:130px;
-  margin:25px auto;
-  position:relative;
-  cursor:pointer;
-  animation:bounce 1.8s infinite;
-}
-
-.gift-box {
-  position:absolute;
-  bottom:0;
-  width:150px;
-  height:95px;
-  background:#efa8c5;
-  border-radius:9px;
-  border:3px solid #e394b5;
-}
-
-.gift-box:before {
-  content:"";
-  position:absolute;
-  left:61px;
-  height:100%;
-  width:23px;
-  background:#fff0cc;
-}
-
-.gift-lid {
-  position:absolute;
-  top:24px;
-  left:-9px;
-  width:168px;
-  height:27px;
-  background:#d991b4;
-  border-radius:7px;
-  border:2px solid #cf83a7;
-  z-index:2;
-}
-
-.gift-bow {
-  position:absolute;
-  top:0;
-  left:48px;
-  font-size:47px;
-  z-index:3;
+.bow {
+  font-size:75px;
+  animation:bounce 2s infinite;
 }
 
 @keyframes bounce {
   0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-9px)}
+  50% {transform:translateY(-10px)}
 }
 
-.loader {
-  height:10px;
+.loading-bar {
   width:100%;
-  background:#f2e5f0;
+  height:12px;
+  background:#f4e3ee;
   border-radius:20px;
   overflow:hidden;
-  margin-top:25px;
+  margin:20px 0;
 }
 
-.loader div {
-  height:100%;
+.loading-fill {
   width:0;
-  background:linear-gradient(90deg,#ed9cbe,#a78bd6);
+  height:100%;
+  background:linear-gradient(90deg,#f2a9c5,#c7a9ef);
   border-radius:20px;
-  transition:width .3s;
+}
+
+.gift {
+  font-size:100px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
 }
 
 .final-message {
-  background:#fff5fa;
+  background:linear-gradient(135deg,#fff0f7,#f2eaff);
+  border-radius:20px;
   padding:20px;
-  border-radius:18px;
   margin-top:18px;
-  border:1px dashed #e7b5cd;
-}
-
-.tiny {
-  font-size:11px;
-  color:#ad96b2;
 }
 
 @media(max-width:380px) {
-  .screen {padding:24px 16px}
-  h1 {font-size:29px}
-  h2 {font-size:23px}
-  .memory-board {gap:6px}
-  .memory-card {font-size:22px}
-  .picture-tile {font-size:26px}
+  .screen {padding:25px 16px}
+  h1 {font-size:28px}
+  .memory-card {height:57px}
 }
 </style>
 </head>
@@ -441,641 +338,583 @@ input:focus {
 <body>
 
 <div class="float f1">🎀</div>
-<div class="float f2">✧</div>
-<div class="float f3">♡</div>
-<div class="float f4">🦢</div>
+<div class="float f2">✦</div>
+<div class="float f3">🌷</div>
+<div class="float f4">💗</div>
 
 <main>
 
-<!-- 1 WELCOME -->
+<!-- 1. WELCOME -->
 <section class="screen active" id="s1">
-  <div class="ribbon">A LITTLE SECRET PROJECT</div>
-  <span class="big-icon">🎀</span>
-  <h1>A Birthday Mystery</h1>
-  <p>Someone has prepared a little surprise for you.</p>
-  <p>But first, you'll have to prove that you're the right person. There are tiny challenges ahead...</p>
-  <button class="primary" onclick="go(2)">LET'S BEGIN ♡</button>
-  <p class="tiny">A tiny adventure made especially for you</p>
+  <div class="emoji">🎀</div>
+  <span class="tag">A LITTLE MYSTERY</span>
+  <h1>Something is waiting for you...</h1>
+  <p>Someone made a little surprise for you. But first, you must pass a few challenges.</p>
+  <p class="small">15 stages. A few secrets. One special ending.</p>
+  <button onclick="go(2)">Let's begin ♡</button>
 </section>
 
-<!-- 2 NAME -->
+<!-- 2. NAME -->
 <section class="screen" id="s2">
-  <div class="progress"><div style="width:10%"></div></div>
-  <div class="ribbon">CHAPTER 01 · IDENTITY</div>
-  <span class="big-icon">💌</span>
+  <div class="emoji">🧸</div>
+  <span class="tag">STAGE 01</span>
   <h2>Who are you?</h2>
-  <p>Enter the special person's name.</p>
-  <input id="name" placeholder="Your name..." autocomplete="off">
-  <div class="feedback" id="nameMsg"></div>
-  <button class="primary" onclick="checkName()">VERIFY IDENTITY</button>
+  <p>Enter the name of the birthday girl.</p>
+  <input id="nameInput" placeholder="Enter your name">
+  <div class="feedback" id="nameFeedback"></div>
+  <button onclick="checkName()">That's me!</button>
 </section>
 
-<!-- 3 AGE -->
+<!-- 3. AGE -->
 <section class="screen" id="s3">
-  <div class="progress"><div style="width:18%"></div></div>
-  <div class="ribbon">CHAPTER 02 · AGE CHECK</div>
-  <span class="big-icon">🧁</span>
-  <h2>One more thing...</h2>
-  <p>How old is the birthday person turning?</p>
-  <input id="age" type="number" placeholder="Enter age...">
-  <div class="feedback" id="ageMsg"></div>
-  <button class="primary" onclick="checkAge()">SUBMIT ANSWER</button>
+  <div class="emoji">🎂</div>
+  <span class="tag">STAGE 02</span>
+  <h2>How old are you turning?</h2>
+  <p>Think carefully. This is an important question!</p>
+  <input id="ageInput" type="number" placeholder="Your age">
+  <div class="feedback" id="ageFeedback"></div>
+  <button onclick="checkAge()">Submit ♡</button>
 </section>
 
-<!-- 4 PERSONAL QUESTIONS -->
+<!-- 4. FAVOURITES -->
 <section class="screen" id="s4">
-  <div class="progress"><div style="width:27%"></div></div>
-  <div class="ribbon">CHAPTER 03 · PERSONALITY TEST</div>
-  <span class="big-icon">🌷</span>
-  <h2>How well do you know yourself?</h2>
-  <p>Answer these three little questions.</p>
-
-  <div class="question">
-    <label>✈️ Dream destination?</label>
-    <input id="q1" placeholder="Where would you go?">
-  </div>
-
-  <div class="question">
-    <label>🐾 Favourite animal?</label>
-    <input id="q2" placeholder="Your favourite animal...">
-  </div>
-
-  <div class="question">
-    <label>🥟 Favourite food?</label>
-    <input id="q3" placeholder="Something delicious...">
-  </div>
-
-  <div class="feedback" id="quizMsg"></div>
-  <button class="primary" onclick="checkQuiz()">CHECK MY ANSWERS</button>
+  <div class="emoji">🌸</div>
+  <span class="tag">STAGE 03</span>
+  <h2>Let's test your favourites</h2>
+  <p id="favQuestion">Where is your dream destination?</p>
+  <div class="options" id="favOptions"></div>
+  <div class="feedback" id="favFeedback"></div>
 </section>
 
-<!-- 5 PERSONALITY BATTLE -->
+<!-- 5. PERSONALITY BATTLE -->
 <section class="screen" id="s5">
-  <div class="progress"><div style="width:36%"></div></div>
-  <div class="ribbon">BONUS CHAPTER · THE BATTLE</div>
-  <span class="big-icon">⚔️</span>
-  <h2>Who is more...?</h2>
-  <p>ME = Birthday person. YOU = Website creator. Choose wisely! 😂</p>
-
-  <div id="battleQuestions"></div>
-
-  <button class="primary" onclick="finishBattle()">SUBMIT MY VERDICT ♡</button>
-  <div class="feedback" id="battleMsg"></div>
+  <div class="emoji">⚔️</div>
+  <span class="tag">STAGE 04</span>
+  <h2>Personality Battle</h2>
+  <p>ME = Birthday person<br>YOU = Website creator</p>
+  <div class="divider"></div>
+  <h2 id="battleQuestion">Who is more intelligent?</h2>
+  <div class="options">
+    <button onclick="answerBattle('YOU')">YOU</button>
+    <button onclick="answerBattle('ME')">ME</button>
+  </div>
+  <p class="small" id="battleCount"></p>
+  <div class="feedback" id="battleFeedback"></div>
 </section>
 
-<!-- 6 SECRET CODE -->
+<!-- 6. SECRET CODE -->
 <section class="screen" id="s6">
-  <div class="progress"><div style="width:45%"></div></div>
-  <div class="ribbon">CHAPTER 04 · SECRET LOCK</div>
-  <span class="big-icon">🔐</span>
-  <h2>Crack the secret code</h2>
-  <p>The lock needs three digits.</p>
-  <div class="hint">Hint: The famous mathematical constant π begins with these digits.</div>
-  <div class="code-display">? ? ?</div>
-  <input id="code" type="number" placeholder="Enter 3-digit code">
-  <div class="feedback" id="codeMsg"></div>
-  <button class="primary" onclick="checkCode()">UNLOCK 🔑</button>
+  <div class="emoji">🔐</div>
+  <span class="tag">STAGE 05</span>
+  <h2>The Secret Code</h2>
+  <p>What is the secret number?</p>
+  <p class="small">Hint: It is the famous mathematical constant π, rounded to a whole number.</p>
+  <input id="codeInput" type="number" placeholder="Enter the code">
+  <div class="feedback" id="codeFeedback"></div>
+  <button onclick="checkCode()">Unlock 🔓</button>
 </section>
 
-<!-- 7 PICTURE PUZZLE -->
+<!-- 7. PICTURE PUZZLE -->
 <section class="screen" id="s7">
-  <div class="progress"><div style="width:54%"></div></div>
-  <div class="ribbon">CHAPTER 05 · PICTURE PUZZLE</div>
-  <span class="big-icon">🧩</span>
-  <h2>Rebuild the cute picture!</h2>
-  <p>Tap any two tiles to swap them. Match the target picture below.</p>
-
-  <div style="background:#fff3fa;padding:12px;border-radius:15px;margin:15px auto;max-width:260px">
-    <p style="margin:0 0 8px;font-weight:bold">TARGET PICTURE</p>
-    <div id="targetPicture" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:27px">
-      <span>🎀</span><span>🧁</span><span>🌷</span>
-      <span>🐻</span><span>💗</span><span>🦋</span>
-      <span>⭐</span><span>🍓</span><span>🎂</span>
-    </div>
-  </div>
-
-  <div class="picture-board" id="pictureBoard"></div>
-  <p class="tiny">Swaps: <span id="pictureMoves">0</span></p>
-  <div class="feedback" id="pictureMsg"></div>
-  <button class="primary" onclick="startPicturePuzzle()">SHUFFLE AGAIN</button>
+  <div class="emoji">🧩</div>
+  <span class="tag">STAGE 06</span>
+  <h2>Picture Puzzle</h2>
+  <p>Swap two emoji tiles at a time to recreate the correct picture.</p>
+  <p class="small">Target picture:</p>
+  <div style="font-size:27px;letter-spacing:5px" id="targetPreview">🎀 🧁 🌷<br>🐻 💗 🦋<br>⭐ 🍓 🎂</div>
+  <div class="game-board" id="pictureBoard"></div>
+  <p class="small">Tap one tile, then another to swap them.</p>
+  <div class="feedback" id="pictureFeedback"></div>
+  <button class="secondary" onclick="startPicturePuzzle()">Shuffle again</button>
 </section>
 
-<!-- 8 MYSTERY KEY -->
+<!-- 8. KEY PUZZLE -->
 <section class="screen" id="s8">
-  <div class="progress"><div style="width:63%"></div></div>
-  <div class="ribbon">CHAPTER 06 · THE MYSTERY KEY</div>
-  <span class="big-icon">🗝️</span>
-  <h2>Which key opens the door?</h2>
-  <p>Three keys are waiting. Read the clues carefully!</p>
-
-  <div class="hint">
-    🔍 CLUE 1: The correct key is NOT gold.<br>
-    🔍 CLUE 2: It is NOT the key on the left.
-  </div>
-
-  <div class="key-board" id="keyBoard">
-    <button class="key-choice" onclick="chooseKey(0)">🔑<small>GOLD</small></button>
-    <button class="key-choice" onclick="chooseKey(1)">🗝️<small>SILVER</small></button>
-    <button class="key-choice" onclick="chooseKey(2)">🔐<small>PINK</small></button>
-  </div>
-
-  <div class="feedback" id="keyMsg"></div>
-</section>
-
-<!-- 9 MEMORY GAME -->
-<section class="screen" id="s9">
-  <div class="progress"><div style="width:72%"></div></div>
-  <div class="ribbon">CHAPTER 07 · MEMORY GAME</div>
-  <span class="big-icon">🃏</span>
-  <h2>Find all matching pairs!</h2>
-  <p>There are 8 pairs. Tap two cards to find their matching symbols.</p>
-  <div id="memoryBoard" class="memory-board"></div>
-  <p class="tiny">Moves: <span id="memoryMoves">0</span></p>
-  <div class="feedback" id="memoryMsg"></div>
-</section>
-
-<!-- 10 ODD EMOJI -->
-<section class="screen" id="s10">
-  <div class="progress"><div style="width:81%"></div></div>
-  <div class="ribbon">CHAPTER 08 · FIND THE ODD ONE</div>
-  <span class="big-icon">🔍</span>
-  <h2>Spot the different one!</h2>
-  <p>One emoji is different. Can you find it?</p>
-  <div id="oddBoard" class="odd-board"></div>
-  <div class="feedback" id="oddMsg"></div>
-</section>
-
-<!-- 11 NUMBER CHALLENGE -->
-<section class="screen" id="s11">
-  <div class="progress"><div style="width:90%"></div></div>
-  <div class="ribbon">CHAPTER 09 · NUMBER CHALLENGE</div>
-  <span class="big-icon">🔢</span>
-  <h2>Complete the sequence</h2>
-  <p style="font-size:24px;font-weight:700;color:#a47dbd">2, 4, 6, 8, ?</p>
-  <p>What number comes next?</p>
-  <input id="sequenceAnswer" type="number" placeholder="Your answer...">
-  <div class="feedback" id="sequenceMsg"></div>
-  <button class="primary" onclick="checkSequence()">SUBMIT ANSWER</button>
-</section>
-
-<!-- 12 LOADING -->
-<section class="screen" id="s12">
-  <div class="ribbon">FINAL CHAPTER · PREPARING SURPRISE</div>
-  <span class="big-icon">💗</span>
-  <h2>Preparing your birthday gift...</h2>
-  <p id="loadingText">Collecting sparkles and wrapping happiness...</p>
-  <div class="loader"><div id="loadBar"></div></div>
-  <h2 id="loadPercent">0%</h2>
-</section>
-
-<!-- 13 GIFT -->
-<section class="screen" id="s13">
-  <div class="ribbon">YOUR SURPRISE IS READY</div>
-  <span class="big-icon">✨</span>
-  <h2>One last thing!</h2>
-  <p>Your special gift is waiting inside this box.</p>
-
-  <div class="gift" onclick="openGift()">
-    <div class="gift-bow">🎀</div>
-    <div class="gift-lid"></div>
-    <div class="gift-box"></div>
-  </div>
-
-  <p>Tap the gift box to open it!</p>
-  <button class="primary" onclick="openGift()">OPEN MY GIFT 🎁</button>
-</section>
-
-<!-- 14 PRANK -->
-<section class="screen" id="s14">
-  <div class="ribbon">CONGRATULATIONS?</div>
-  <span class="big-icon">😭</span>
-  <h1>YOU JUST WASTED YOUR PRECIOUS TIME</h1>
-  <p>All those questions, puzzles, and secret codes...</p>
-  <p>And you really thought there was a gift waiting for you?</p>
-  <p>Well... there is something better.</p>
-  <button class="primary" onclick="go(15)">WAIT, WHAT? ♡</button>
-</section>
-
-<!-- 15 BIRTHDAY WISH -->
-<section class="screen" id="s15">
-  <div class="ribbon">HAPPY BIRTHDAY ♡</div>
-  <span class="big-icon">🎂</span>
-  <h1>Happy 14th Birthday!</h1>
-  <p>Wishing you a day filled with laughter, happiness, beautiful memories, and all the little things that make life special.</p>
-
+  <div class="emoji">🗝️</div>
+  <span class="tag">STAGE 07</span>
+  <h2>Find the Mystery Key</h2>
+  <p>Only one key opens the next stage.</p>
   <div class="final-message">
-    <h2>Keep shining! ✨</h2>
-    <p>May this new chapter bring you exciting adventures, wonderful opportunities, and countless reasons to smile.</p>
-    <p>Never stop being yourself. You deserve a lovely year ahead! 💗</p>
+    <p>Clue 1: The correct key is NOT gold.</p>
+    <p>Clue 2: The correct key is NOT on the left.</p>
   </div>
+  <div class="key-grid">
+    <button class="key" onclick="chooseKey(0)">🔑<br><small>Gold</small></button>
+    <button class="key" onclick="chooseKey(1)">🗝️<br><small>Silver</small></button>
+    <button class="key" onclick="chooseKey(2)">🔐<br><small>Pink</small></button>
+  </div>
+  <div class="feedback" id="keyFeedback"></div>
+</section>
 
-  <p style="margin-top:22px">Made especially for you 🎀</p>
-  <p class="tiny">End of the mystery. Beginning of another year.</p>
-  <button class="primary" onclick="location.reload()">REPLAY THE ADVENTURE ↻</button>
+<!-- 9. MEMORY GAME -->
+<section class="screen" id="s9">
+  <div class="emoji">🧠</div>
+  <span class="tag">STAGE 08</span>
+  <h2>Memory Challenge</h2>
+  <p>Find all 8 matching pairs!</p>
+  <p class="small" id="memoryCount">Pairs found: 0/8</p>
+  <div class="memory-grid" id="memoryBoard"></div>
+  <div class="feedback" id="memoryFeedback"></div>
+</section>
+
+<!-- 10. ODD EMOJI -->
+<section class="screen" id="s10">
+  <div class="emoji">👀</div>
+  <span class="tag">STAGE 09</span>
+  <h2>Find the Odd One Out</h2>
+  <p>One emoji is different. Can you find it?</p>
+  <div class="odd-grid" id="oddBoard"></div>
+  <div class="feedback" id="oddFeedback"></div>
+</section>
+
+<!-- 11. NUMBER SEQUENCE -->
+<section class="screen" id="s11">
+  <div class="emoji">🔢</div>
+  <span class="tag">STAGE 10</span>
+  <h2>Complete the Sequence</h2>
+  <div class="final-message">
+    <h2 style="letter-spacing:8px">2, 4, 6, 8, ?</h2>
+  </div>
+  <p>What number comes next?</p>
+  <input id="sequenceInput" type="number" placeholder="Your answer">
+  <div class="feedback" id="sequenceFeedback"></div>
+  <button onclick="checkSequence()">Submit</button>
+</section>
+
+<!-- 12. FAKE LOADING -->
+<section class="screen" id="s12">
+  <div class="emoji">✨</div>
+  <span class="tag">STAGE 11</span>
+  <h2>Preparing your surprise...</h2>
+  <p id="loadingText">Checking your birthday eligibility...</p>
+  <div class="loading-bar">
+    <div class="loading-fill" id="loadingFill"></div>
+  </div>
+  <p class="small" id="loadingPercent">0%</p>
+</section>
+
+<!-- 13. GIFT -->
+<section class="screen" id="s13">
+  <div class="emoji">💝</div>
+  <span class="tag">STAGE 12</span>
+  <h2>Your surprise is ready!</h2>
+  <p>Tap the gift box to open it.</p>
+  <div class="gift" onclick="go(14)">🎁</div>
+  <p class="small">Go on, don't be shy.</p>
+</section>
+
+<!-- 14. PRANK -->
+<section class="screen" id="s14">
+  <div class="emoji">😭</div>
+  <span class="tag">STAGE 13</span>
+  <h1>YOU JUST WASTED YOUR PRECIOUS TIME!</h1>
+  <p>HAHA! You actually completed all those challenges.</p>
+  <p>But wait... I have something real for you.</p>
+  <button onclick="go(15)">Okay, show me! ♡</button>
+</section>
+
+<!-- 15. BIRTHDAY WISH -->
+<section class="screen" id="s15">
+  <div class="bow">🎀</div>
+  <h1>Happy 14th Birthday!</h1>
+  <p>To someone who deserves all the happiness in the world...</p>
+  <div class="final-message">
+    <h2>Wishing you the sweetest birthday! 💗</h2>
+    <p>May your days be filled with laughter, beautiful memories, unexpected happiness and everything your heart wishes for.</p>
+    <p>Keep being your wonderful self. Never stop dreaming, smiling and enjoying the little things in life.</p>
+    <p>May this new chapter bring you countless reasons to be happy. 🌷</p>
+    <h2>With lots of love, 🎂</h2>
+  </div>
+  <p style="font-size:24px">🎀 💗 🧁 🌸 🦋</p>
 </section>
 
 </main>
 
 <script>
-
-/* NAVIGATION */
+const screens = document.querySelectorAll('.screen');
 
 function go(n) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('s'+n).classList.add('active');
-  window.scrollTo(0,0);
+  screens.forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function showMessage(id,msg) {
-  document.getElementById(id).textContent = msg;
-}
-
-/* NAME VERIFICATION */
+// NAME CHECK
+const wrongMessages = [
+  "Nope! Try again, detective. 🕵️",
+  "Wrong answer! Are you sure? 😂",
+  "The birthday committee disagrees.",
+  "Hmm... that name doesn't ring a bell.",
+  "Nice try! But that's not it. 🎀",
+  "Access denied. Try again!",
+  "Even the teddy bear knows the answer."
+];
 
 let lastWrong = -1;
 
-const wrongMessages = [
-  "Who are you? You're not on the guest list. 🤨",
-  "Nice try! The birthday detective isn't convinced. 🕵️",
-  "Wrong identity! Should I call security? 🚨",
-  "Even Google couldn't verify that name. 😭",
-  "STOP GUESSING! This is a private birthday party! 💀",
-  "One more wrong answer and this computer needs therapy. 😂",
-  "Are you sure you belong here? 👀",
-  "The guest list says NO. Try again! 🎀",
-  "I admire your confidence, but that's not it. 😭",
-  "Access denied. The mystery continues... 🔒"
-];
-
 function checkName() {
-  const v = document.getElementById('name').value.trim().toLowerCase();
+  const value = document.getElementById('nameInput').value.trim().toLowerCase();
+  const feedback = document.getElementById('nameFeedback');
 
-  if(v === 'vikethonuo') {
-    showMessage('nameMsg','Identity confirmed! Welcome ✨');
+  if(value === 'vikethonuo') {
+    feedback.textContent = 'Correct! Welcome! 💗';
     setTimeout(() => go(3),700);
   } else {
-    let i;
-
+    let index;
     do {
-      i = Math.floor(Math.random()*wrongMessages.length);
-    } while(i === lastWrong);
-
-    lastWrong = i;
-    showMessage('nameMsg',wrongMessages[i]);
+      index = Math.floor(Math.random() * wrongMessages.length);
+    } while(index === lastWrong);
+    lastWrong = index;
+    feedback.textContent = wrongMessages[index];
   }
 }
 
-/* AGE */
-
+// AGE CHECK
 function checkAge() {
-  const v = document.getElementById('age').value.trim();
+  const age = document.getElementById('ageInput').value;
+  const feedback = document.getElementById('ageFeedback');
 
-  if(v === '14') {
-    showMessage('ageMsg','Correct! Someone is growing up! 🧁');
-    setTimeout(() => go(4),700);
-  } else {
-    showMessage('ageMsg','Incorrect! Think carefully... 🤭');
-  }
-}
-
-/* FAVOURITE QUESTIONS */
-
-function checkQuiz() {
-  const a = document.getElementById('q1').value.trim().toLowerCase();
-  const b = document.getElementById('q2').value.trim().toLowerCase();
-  const c = document.getElementById('q3').value.trim().toLowerCase();
-
-  const okA = ['usa','united states','united states of america','america'].includes(a);
-  const okB = ['dog','dogs'].includes(b);
-  const okC = ['momo','momos'].includes(c);
-
-  if(okA && okB && okC) {
-    showMessage('quizMsg','Perfect score! You know the answers! 💗');
-
+  if(age === '14') {
+    feedback.textContent = 'Correct! 🎂';
     setTimeout(() => {
-      go(5);
-      startBattle();
-    },900);
+      go(4);
+      showFavourite();
+    },700);
   } else {
-    showMessage('quizMsg','Not quite! Check your answers and try again. 🌷');
+    feedback.textContent = 'Not quite! Try again. 🌸';
   }
 }
 
-/* PERSONALITY BATTLE */
-
-const battles = [
-  {q:'🧠 Who is more intelligent?',answer:'YOU'},
-  {q:'😎 Who is more nonchalant?',answer:'YOU'},
-  {q:'🤡 Who is dumber?',answer:'ME'},
-  {q:'😂 Who laughs at random things?'},
-  {q:'👑 Who has more attitude?'},
-  {q:'💤 Who is lazier?'},
-  {q:'🎭 Who is more dramatic?'},
-  {q:'🕵️ Who hides secrets better?'},
-  {q:'📱 Who spends more time on their phone?'},
-  {q:'💀 Who starts random arguments?'}
+// FAVOURITES QUIZ
+const favouriteQuestions = [
+  {
+    question:'Where is your dream destination?',
+    options:['USA','Japan','France','Italy'],
+    answer:'USA'
+  },
+  {
+    question:'What is your favourite animal?',
+    options:['Cat','Dog','Rabbit','Panda'],
+    answer:'Dog'
+  },
+  {
+    question:'What is your favourite food?',
+    options:['Pizza','Burger','Momo','Pasta'],
+    answer:'Momo'
+  }
 ];
 
-function startBattle() {
-  const area = document.getElementById('battleQuestions');
+let favIndex = 0;
+
+function showFavourite() {
+  const q = favouriteQuestions[favIndex];
+  document.getElementById('favQuestion').textContent = q.question;
+  document.getElementById('favFeedback').textContent = '';
+
+  const area = document.getElementById('favOptions');
   area.innerHTML = '';
 
-  battles.forEach((item,index) => {
-    const box = document.createElement('div');
-    box.className = 'question';
-
-    const label = document.createElement('label');
-    label.textContent = item.q;
-    box.appendChild(label);
-
-    const choices = document.createElement('div');
-    choices.className = 'battle-buttons';
-
-    ['ME','YOU'].forEach(choice => {
-      const button = document.createElement('button');
-      button.className = 'battle-choice';
-      button.textContent = choice;
-
-      if(item.answer) {
-        button.disabled = true;
-
-        if(choice === item.answer) {
-          button.classList.add('locked','selected');
-        }
-      } else {
-        button.onclick = () => {
-          box.dataset.answer = choice;
-
-          choices.querySelectorAll('button').forEach(b => {
-            b.classList.remove('selected');
-          });
-
-          button.classList.add('selected');
-        };
-      }
-
-      choices.appendChild(button);
-    });
-
-    box.appendChild(choices);
-
-    if(item.answer) {
-      const note = document.createElement('div');
-      note.className = 'battle-note';
-      note.textContent = 'Verdict already decided. No appeals allowed. 😂';
-      box.appendChild(note);
-    }
-
-    area.appendChild(box);
+  q.options.forEach(option => {
+    const button = document.createElement('button');
+    button.textContent = option;
+    button.onclick = () => answerFavourite(option);
+    area.appendChild(button);
   });
 }
 
-function finishBattle() {
-  const boxes = document.querySelectorAll('#battleQuestions .question');
-  let unanswered = 0;
+function answerFavourite(answer) {
+  const q = favouriteQuestions[favIndex];
 
-  boxes.forEach((box,index) => {
-    if(!battles[index].answer && !box.dataset.answer) {
-      unanswered++;
+  if(answer.toLowerCase() === q.answer.toLowerCase()) {
+    document.getElementById('favFeedback').textContent = 'Correct! ✨';
+    favIndex++;
+
+    if(favIndex < favouriteQuestions.length) {
+      setTimeout(showFavourite,700);
+    } else {
+      setTimeout(() => go(5),800);
     }
-  });
+  } else {
+    document.getElementById('favFeedback').textContent = 'Wrong! Try again. 💗';
+  }
+}
 
-  if(unanswered > 0) {
-    showMessage('battleMsg','Answer the remaining questions first! 😂');
+// PERSONALITY BATTLE
+const battles = [
+  {question:'Who is more intelligent?',answer:'YOU'},
+  {question:'Who is more nonchalant?',answer:'YOU'},
+  {question:'Who is dumber?',answer:'ME'},
+  {question:'Who laughs at random things?',answer:null},
+  {question:'Who has more attitude?',answer:null},
+  {question:'Who is lazier?',answer:null},
+  {question:'Who is more dramatic?',answer:null},
+  {question:'Who hides secrets better?',answer:null},
+  {question:'Who spends more time on their phone?',answer:null},
+  {question:'Who starts random arguments?',answer:null}
+];
+
+let battleIndex = 0;
+
+function answerBattle(choice) {
+  const current = battles[battleIndex];
+  const feedback = document.getElementById('battleFeedback');
+
+  if(current.answer && choice !== current.answer) {
+    feedback.textContent = 'Wrong! You know the answer. 😂';
     return;
   }
 
-  showMessage('battleMsg','Verdict accepted! The intelligence committee has spoken. 👑');
-  setTimeout(() => go(6),1800);
-}
+  feedback.textContent = current.answer
+    ? 'Correct! Obviously. 😌'
+    : 'Answer recorded! No arguments allowed. 😂';
 
-/* SECRET CODE */
+  battleIndex++;
 
-function checkCode() {
-  const v = document.getElementById('code').value.trim();
-
-  if(v === '314') {
-    showMessage('codeMsg','The lock is open! 🔓');
-
-    setTimeout(() => {
-      go(7);
-      startPicturePuzzle();
-    },800);
+  if(battleIndex < battles.length) {
+    setTimeout(showBattle,600);
   } else {
-    showMessage('codeMsg','Wrong code! Remember the hint about π. 💭');
+    setTimeout(() => go(6),800);
   }
 }
 
-/* PICTURE PUZZLE */
+function showBattle() {
+  document.getElementById('battleQuestion').textContent =
+    battles[battleIndex].question;
+  document.getElementById('battleCount').textContent =
+    'Question ' + (battleIndex + 1) + ' of ' + battles.length;
+  document.getElementById('battleFeedback').textContent = '';
+}
 
-const pictureTarget = [
+showBattle();
+
+// SECRET CODE
+function checkCode() {
+  const code = document.getElementById('codeInput').value;
+  const feedback = document.getElementById('codeFeedback');
+
+  if(code === '314') {
+    feedback.textContent = 'Code accepted! 🔓';
+    setTimeout(() => {
+      go(7);
+      startPicturePuzzle();
+    },700);
+  } else {
+    feedback.textContent = 'Incorrect code! Remember the hint. 👀';
+  }
+}
+
+// PICTURE PUZZLE
+const targetPicture = [
   '🎀','🧁','🌷',
   '🐻','💗','🦋',
   '⭐','🍓','🎂'
 ];
 
 let pictureTiles = [];
-let pictureFirst = null;
-let pictureSwaps = 0;
+let selectedTile = null;
 
 function startPicturePuzzle() {
-  pictureTiles = [...pictureTarget];
-  pictureFirst = null;
-  pictureSwaps = 0;
+  pictureTiles = [...targetPicture];
 
-  for(let i=pictureTiles.length-1;i>0;i--) {
-    const j = Math.floor(Math.random()*(i+1));
+  do {
+    for(let i = pictureTiles.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pictureTiles[i],pictureTiles[j]] =
+        [pictureTiles[j],pictureTiles[i]];
+    }
+  } while(pictureTiles.every((v,i) => v === targetPicture[i]));
 
-    [pictureTiles[i],pictureTiles[j]] =
-    [pictureTiles[j],pictureTiles[i]];
-  }
-
-  if(pictureTiles.every((v,i) => v === pictureTarget[i])) {
-    startPicturePuzzle();
-    return;
-  }
-
-  showMessage('pictureMsg','');
-  renderPicturePuzzle();
+  selectedTile = null;
+  renderPicture();
 }
 
-function renderPicturePuzzle() {
+function renderPicture() {
   const board = document.getElementById('pictureBoard');
   board.innerHTML = '';
 
   pictureTiles.forEach((emoji,index) => {
-    const tile = document.createElement('button');
-    tile.className = 'picture-tile';
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+
+    if(selectedTile === index) tile.classList.add('selected');
+
     tile.textContent = emoji;
-
-    if(pictureFirst === index) {
-      tile.classList.add('selected');
-    }
-
     tile.onclick = () => selectPictureTile(index);
+
     board.appendChild(tile);
   });
-
-  document.getElementById('pictureMoves').textContent = pictureSwaps;
 }
 
 function selectPictureTile(index) {
-  if(pictureFirst === null) {
-    pictureFirst = index;
-    renderPicturePuzzle();
+  if(selectedTile === null) {
+    selectedTile = index;
+    renderPicture();
     return;
   }
 
-  if(pictureFirst === index) {
-    pictureFirst = null;
-    renderPicturePuzzle();
+  if(selectedTile === index) {
+    selectedTile = null;
+    renderPicture();
     return;
   }
 
-  [pictureTiles[pictureFirst],pictureTiles[index]] =
-  [pictureTiles[index],pictureTiles[pictureFirst]];
+  [pictureTiles[selectedTile],pictureTiles[index]] =
+    [pictureTiles[index],pictureTiles[selectedTile]];
 
-  pictureFirst = null;
-  pictureSwaps++;
+  selectedTile = null;
+  renderPicture();
 
-  renderPicturePuzzle();
+  if(pictureTiles.every((v,i) => v === targetPicture[i])) {
+    document.getElementById('pictureFeedback').textContent =
+      'Perfect! You solved the picture! 🎉';
 
-  if(pictureTiles.every((v,i) => v === pictureTarget[i])) {
-    showMessage('pictureMsg','Picture restored! You are amazing! 🎉');
-
-    setTimeout(() => {
-      go(8);
-      showMessage('keyMsg','');
-    },1200);
+    setTimeout(() => go(8),1000);
+  } else {
+    document.getElementById('pictureFeedback').textContent =
+      'Keep going! You are getting closer. 💗';
   }
 }
 
-/* MYSTERY KEY */
-
+// MYSTERY KEY
 function chooseKey(index) {
-  const buttons = document.querySelectorAll('#keyBoard button');
+  const feedback = document.getElementById('keyFeedback');
 
   if(index === 2) {
-    showMessage('keyMsg','CORRECT! The pink key opens the door! 🔓');
-
-    buttons.forEach(b => b.disabled = true);
-
-    buttons[index].style.background = '#dff3e6';
-
+    feedback.textContent = 'You found the correct key! 🔓';
     setTimeout(() => {
       go(9);
-      startMemoryGame();
-    },1200);
-
+      startMemory();
+    },800);
   } else {
-    const messages = [
-      'Wrong key! Read clue number 2 again. 😂',
-      'Nope! That key does not fit. Try another! 🔒'
-    ];
-
-    showMessage('keyMsg',messages[index]);
+    feedback.textContent = index === 0
+      ? 'The clue says NOT gold! Try again. 😂'
+      : 'The correct key is not in the middle. Try again!';
   }
 }
 
-/* MEMORY GAME: 8 PAIRS */
+// MEMORY GAME
+const memorySymbols = [
+  '🎀','🌷','🧁','🐻',
+  '💗','🦋','⭐','🍓'
+];
 
-let firstCard = null;
-let locked = false;
+let memoryCards = [];
+let flippedCards = [];
 let matchedPairs = 0;
-let memoryMoveCount = 0;
+let memoryLocked = false;
 
-function startMemoryGame() {
-  const cards = [
-    '🎀','🎀','🐶','🐶','🍓','🍓','🦋','🦋',
-    '🌷','🌷','🍰','🍰','⭐','⭐','💗','💗'
-  ];
+function startMemory() {
+  memoryCards = [...memorySymbols,...memorySymbols]
+    .sort(() => Math.random() - 0.5);
 
-  for(let i=cards.length-1;i>0;i--) {
-    const j = Math.floor(Math.random()*(i+1));
-    [cards[i],cards[j]] = [cards[j],cards[i]];
-  }
-
-  firstCard = null;
-  locked = false;
+  flippedCards = [];
   matchedPairs = 0;
-  memoryMoveCount = 0;
+  memoryLocked = false;
 
-  document.getElementById('memoryMoves').textContent = '0';
-  showMessage('memoryMsg','');
+  document.getElementById('memoryCount').textContent =
+    'Pairs found: 0/8';
 
+  document.getElementById('memoryFeedback').textContent = '';
+
+  renderMemory();
+}
+
+function renderMemory() {
   const board = document.getElementById('memoryBoard');
   board.innerHTML = '';
 
-  cards.forEach(emoji => {
-    const card = document.createElement('button');
+  memoryCards.forEach((symbol,index) => {
+    const card = document.createElement('div');
     card.className = 'memory-card';
-    card.textContent = '?';
-    card.onclick = () => flipCard(card,emoji);
+
+    if(card.dataset.matched === 'true') {
+      card.classList.add('matched');
+    }
+
+    const isMatched = cardStates[index] === 'matched';
+    const isOpen = cardStates[index] === 'open';
+
+    if(isMatched || isOpen) {
+      card.textContent = symbol;
+      card.classList.add(isMatched ? 'matched' : 'open');
+    } else {
+      card.textContent = '♡';
+    }
+
+    card.onclick = () => flipMemory(index);
     board.appendChild(card);
   });
 }
 
-function flipCard(card,emoji) {
-  if(locked || card.classList.contains('matched') ||
-     card.textContent !== '?') return;
+let cardStates = [];
 
-  card.textContent = emoji;
+function flipMemory(index) {
+  if(memoryLocked || cardStates[index] === 'matched' ||
+     cardStates[index] === 'open') return;
 
-  if(!firstCard) {
-    firstCard = {card:card,emoji:emoji};
-    return;
-  }
+  cardStates[index] = 'open';
+  flippedCards.push(index);
+  renderMemory();
 
-  memoryMoveCount++;
-  document.getElementById('memoryMoves').textContent = memoryMoveCount;
+  if(flippedCards.length === 2) {
+    memoryLocked = true;
 
-  if(firstCard.emoji === emoji) {
-    card.classList.add('matched');
-    firstCard.card.classList.add('matched');
-    matchedPairs++;
-    firstCard = null;
+    const [a,b] = flippedCards;
 
-    if(matchedPairs === 8) {
-      showMessage('memoryMsg','All 8 pairs found! Excellent memory! 💗');
-      setTimeout(() => startOddGame(),1200);
+    if(memoryCards[a] === memoryCards[b]) {
+      cardStates[a] = 'matched';
+      cardStates[b] = 'matched';
+      matchedPairs++;
+
+      document.getElementById('memoryCount').textContent =
+        'Pairs found: ' + matchedPairs + '/8';
+
+      flippedCards = [];
+      memoryLocked = false;
+      renderMemory();
+
+      if(matchedPairs === 8) {
+        document.getElementById('memoryFeedback').textContent =
+          'Amazing memory! All pairs found! 🎉';
+        setTimeout(() => {
+          go(10);
+          startOddGame();
+        },1000);
+      }
+    } else {
+      setTimeout(() => {
+        cardStates[a] = 'closed';
+        cardStates[b] = 'closed';
+        flippedCards = [];
+        memoryLocked = false;
+        renderMemory();
+      },800);
     }
-
-  } else {
-    locked = true;
-    const previous = firstCard.card;
-    firstCard = null;
-
-    setTimeout(() => {
-      card.textContent = '?';
-      previous.textContent = '?';
-      locked = false;
-    },850);
   }
 }
 
-/* FIND THE ODD EMOJI */
-
+// ODD EMOJI GAME
 function startOddGame() {
-  go(10);
-
   const board = document.getElementById('oddBoard');
   board.innerHTML = '';
-  showMessage('oddMsg','');
 
-  const oddIndex = Math.floor(Math.random()*9);
+  const oddPosition = Math.floor(Math.random() * 9);
 
-  for(let i=0;i<9;i++) {
+  for(let i = 0; i < 9; i++) {
     const button = document.createElement('button');
-    button.className = 'odd-tile';
-    button.textContent = i === oddIndex ? '🐱' : '🐶';
+    const isOdd = i === oddPosition;
+
+    button.textContent = isOdd ? '🐱' : '🐶';
 
     button.onclick = () => {
-      if(i === oddIndex) {
-        showMessage('oddMsg','Correct! Your eyes are sharp! 👀');
+      if(isOdd) {
+        document.getElementById('oddFeedback').textContent =
+          'Correct! Great eyes! 👀';
 
-        setTimeout(() => go(11),900);
+        setTimeout(() => go(11),800);
       } else {
-        showMessage('oddMsg','Nope! Look carefully again. 😂');
+        document.getElementById('oddFeedback').textContent =
+          'Not that one! Look carefully. 🐾';
       }
     };
 
@@ -1083,62 +922,72 @@ function startOddGame() {
   }
 }
 
-/* NUMBER SEQUENCE */
-
+// NUMBER SEQUENCE
 function checkSequence() {
-  const answer = document.getElementById('sequenceAnswer').value.trim();
+  const answer = document.getElementById('sequenceInput').value;
+  const feedback = document.getElementById('sequenceFeedback');
 
   if(answer === '10') {
-    showMessage('sequenceMsg','Correct! You solved it! 🎉');
-    setTimeout(() => startLoading(),900);
+    feedback.textContent = 'Correct! You passed! 🎉';
+    setTimeout(startLoading,800);
   } else {
-    showMessage('sequenceMsg','Not quite! Add 2 each time. Try again! 💭');
+    feedback.textContent = 'Try again! What comes after 8?';
   }
 }
 
-/* LOADING ANIMATION */
-
+// FAKE LOADING
 function startLoading() {
   go(12);
 
-  let progress = 0;
-
-  const messages = [
-    'Collecting sparkles and wrapping happiness...',
-    'Finding the perfect birthday vibes...',
-    'Adding extra glitter...',
-    'Almost ready...',
-    'Surprise successfully prepared!'
-  ];
-
-  const bar = document.getElementById('loadBar');
-  const percent = document.getElementById('loadPercent');
+  const fill = document.getElementById('loadingFill');
+  const percent = document.getElementById('loadingPercent');
   const text = document.getElementById('loadingText');
 
-  const timer = setInterval(() => {
-    progress += 5;
+  const messages = [
+    'Checking your birthday eligibility...',
+    'Collecting happiness...',
+    'Preparing a special surprise...',
+    'Almost ready...',
+    'Finalising your gift...'
+  ];
 
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 8) + 3;
     if(progress > 100) progress = 100;
 
-    bar.style.width = progress+'%';
-    percent.textContent = progress+'%';
+    fill.style.width = progress + '%';
+    percent.textContent = progress + '%';
 
-    const i = Math.min(4,Math.floor(progress/25));
-    text.textContent = messages[i];
+    const messageIndex = Math.min(
+      Math.floor(progress / 22),
+      messages.length - 1
+    );
+
+    text.textContent = messages[messageIndex];
 
     if(progress >= 100) {
-      clearInterval(timer);
+      clearInterval(interval);
       setTimeout(() => go(13),800);
     }
-  },140);
+  },220);
 }
 
-/* GIFT REVEAL */
+// ENTER KEY SUPPORT
+document.querySelectorAll('input').forEach(input => {
+  input.addEventListener('keydown',event => {
+    if(event.key === 'Enter') {
+      const active = document.querySelector('.screen.active');
+      const button = active.querySelector('button');
 
-function openGift() {
-  go(14);
-}
+      if(button) button.click();
+    }
+  });
+});
 
+// Initialise memory card states
+cardStates = Array(16).fill('closed');
 </script>
 
 </body>
